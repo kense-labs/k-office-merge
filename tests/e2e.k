@@ -11,5 +11,10 @@ fn main() {
 
     let bad = office_merge::merge_fields("Hi {{name", "Lin", false);
     assert(!bad.ok && bad.rc == 1);
+    assert(office_merge::merge_diagnostic(0) == "ok");
+    assert(office_merge::merge_diagnostic(1) == "unclosed_merge_field");
+    assert(office_merge::merge_diagnostic(2) == "missing_required_field_value");
+    assert(office_merge::merge_diagnostic(3) == "merged_document_overflow");
+    assert(office_merge::merge_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
