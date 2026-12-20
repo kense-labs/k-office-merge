@@ -1,6 +1,6 @@
 # k-office-merge
 
-K1392 · 邮件合并模板 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1392 · 邮件合并模板 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 邮件合并模板字段替换引擎，展开 `{{field}}` 合并域并在缺失字段值或未闭合语法时报错而非静默丢弃。
 
@@ -11,7 +11,7 @@ K1392 · 邮件合并模板 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import office_merge;`：
 
 ```sh
-k add kense-labs/k-office-merge --version "^0.1.0"
+k add kense-labs/k-office-merge --version "^0.1.1"
 k lock
 k audit
 ```
