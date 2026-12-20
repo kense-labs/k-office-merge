@@ -1,4 +1,4 @@
-namespace core;
+namespace office_merge_core;
 
 fn is_open_field(s: const u8[:], i: i64) -> bool {
     return i + 1 < s.len && s[i] == 123 && s[i + 1] == 123;

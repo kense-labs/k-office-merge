@@ -1,7 +1,7 @@
 namespace office_merge;
 
 import std;
-import .internal.core;
+import .internal.office_merge_core;
 
 struct MergeResult {
     ok:            bool     = false,
@@ -23,8 +23,8 @@ fn merge_fields(tmpl: const u8[:], val: const u8[:], strict: bool) -> MergeResul
     var cnt: i64     = 0;
     var i:   i64     = 0;
     while i < tmpl.len {
-        if core::is_open_field(tmpl, i) {
-            let cl = core::find_close_field(tmpl, i + 2);
+        if office_merge_core::is_open_field(tmpl, i) {
+            let cl = office_merge_core::find_close_field(tmpl, i + 2);
             if cl < 0 { return MergeResult { ok: false, rc: 1, .. }; }
             if val.len == 0 && strict {
                 return MergeResult { ok: false, rc: 2, .. };
