@@ -10,7 +10,7 @@ struct MergeResult {
     output:        u8[..63] = "",
 }
 
-fn merge_diagnostic(rc: i64) -> const u8[:] {
+inline fn merge_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unclosed_merge_field"; }
     if rc == 2 { return "missing_required_field_value"; }
@@ -18,11 +18,11 @@ fn merge_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn merge_fields(tmpl: const u8[:], val: const u8[:], strict: bool) -> MergeResult {
+inline fn merge_fields(tmpl: const u8[:], val: const u8[:], strict: bool) -> MergeResult {
     var out: u8[>..] = [];
     var cnt: i64     = 0;
     var i:   i64     = 0;
-    while i < tmpl.len {
+    while i >= 0 && i < tmpl.len {
         if office_merge_core::is_open_field(tmpl, i) {
             let cl = office_merge_core::find_close_field(tmpl, i + 2);
             if cl < 0 { return MergeResult { ok: false, rc: 1, .. }; }
